@@ -1,7 +1,7 @@
 require "nvchad.mappings"
 
 -- add yours here
-
+local nomap = vim.keymap.del
 local map = vim.keymap.set
 local function user_defined_condbp() require('dap').set_breakpoint(vim.fn.input("Breakpoint Condition: ")) end
 
@@ -16,6 +16,9 @@ map("n",
     function() vim.lsp.buf.code_action() end,
     {desc = "LSP Code Action"}
 )
+
+-- Remove NvChad mappings here
+nomap("n", ";")
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
